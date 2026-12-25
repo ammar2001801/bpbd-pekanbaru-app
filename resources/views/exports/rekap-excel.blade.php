@@ -120,8 +120,8 @@
                 Pekanbaru, {{ \Carbon\Carbon::now()->locale('id')->isoFormat('D MMMM Y') }}<br>
                 Mengetahui,<br>
                 <strong>{{ $pengaturan->jabatan_pimpinan ?? 'Kepala Pelaksana BPBD Kota Pekanbaru' }}</strong><br><br><br><br>
-                <strong><u>{{ $pengaturan->nama_pimpinan ?? 'Iwa Gemino, S.ST.Pi., M.AP' }}</u></strong><br>
-                NIP. {{ $pengaturan->nip_pimpinan ?? '19770617 200312 1 004' }}
+                <strong><u>{{ $pengaturan->nama_pimpinan ?? 'Dr. Yuliarso, S.STP., M.Si' }}</u></strong><br>
+                NIP. {{ $pengaturan->nip_pimpinan ?? '19780721 199711 1 001' }}
             </td>
         </tr>
     </tbody>

@@ -13,8 +13,8 @@ return new class extends Migration
             $table->string('nama_instansi')->default('Badan Penanggulangan Bencana Daerah Kota Pekanbaru');
             $table->string('singkatan')->default('BPBD Kota Pekanbaru');
             $table->string('nama_pemda')->default('Pemerintah Kota Pekanbaru');
-            $table->string('nama_pimpinan')->default('Iwa Gemino, S.ST.Pi., M.AP');
-            $table->string('nip_pimpinan')->default('19770617 200312 1 004');
+            $table->string('nama_pimpinan')->default('Dr. Yuliarso, S.STP., M.Si');
+            $table->string('nip_pimpinan')->default('19780721 199711 1 001');
             $table->string('jabatan_pimpinan')->default('Kepala Pelaksana BPBD Kota Pekanbaru');
             $table->text('alamat')->nullable();
             $table->string('kontak')->nullable();

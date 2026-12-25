@@ -355,8 +355,8 @@
                 Mengetahui,<br>
                 <strong>{{ $pengaturan->jabatan_pimpinan ?? 'Kepala Pelaksana BPBD Kota Pekanbaru' }}</strong><br>
                 <div class="space-ttd"></div>
-                <span class="nama-pejabat">{{ $pengaturan->nama_pimpinan ?? 'Iwa Gemino, S.ST.Pi., M.AP' }}</span><br>
-                <span class="nip-pejabat">NIP. {{ $pengaturan->nip_pimpinan ?? '19770617 200312 1 004' }}</span>
+                <span class="nama-pejabat">{{ $pengaturan->nama_pimpinan ?? 'Dr. Yuliarso, S.STP., M.Si' }}</span><br>
+                <span class="nip-pejabat">NIP. {{ $pengaturan->nip_pimpinan ?? '19780721 199711 1 001' }}</span>
             </td>
         </tr>
     </table>

@@ -75,7 +75,7 @@
                                 <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Lengkap & Gelar Pimpinan *</label>
                                 <input type="text" name="nama_pimpinan" value="{{ old('nama_pimpinan', $pengaturan->nama_pimpinan) }}" required
                                        class="w-full text-xs rounded-xl border-slate-300 dark:border-slate-700 dark:bg-slate-950 dark:text-white focus:border-orange-500 focus:ring-orange-500 py-2.5">
-                                <span class="text-[11px] text-slate-400 dark:text-slate-500">Contoh: Iwa Gemino, S.ST.Pi., M.AP</span>
+                                <span class="text-[11px] text-slate-400 dark:text-slate-500">Contoh: Dr. Yuliarso, S.STP., M.Si</span>
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">NIP Pimpinan *</label>

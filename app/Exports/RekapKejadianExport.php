@@ -172,11 +172,11 @@ class RekapKejadianExport implements FromCollection, WithHeadings, WithMapping, 
         $sheet->setCellValue("M" . ($ttdRow2 + 1), $this->pengaturan->jabatan_pimpinan ?? 'Kepala Pelaksana BPBD Kota Pekanbaru');
         $sheet->mergeCells("M" . ($ttdRow2 + 1) . ":Q" . ($ttdRow2 + 1));
         
-        $sheet->setCellValue("M" . ($ttdRow2 + 5), $this->pengaturan->nama_pimpinan ?? 'Iwa Gemino, S.ST.Pi., M.AP');
+        $sheet->setCellValue("M" . ($ttdRow2 + 5), $this->pengaturan->nama_pimpinan ?? 'Dr. Yuliarso, S.STP., M.Si');
         $sheet->mergeCells("M" . ($ttdRow2 + 5) . ":Q" . ($ttdRow2 + 5));
         $sheet->getStyle("M" . ($ttdRow2 + 5))->getFont()->setBold(true)->setUnderline(true);
 
-        $sheet->setCellValue("M" . ($ttdRow2 + 6), 'NIP. ' . ($this->pengaturan->nip_pimpinan ?? '19770617 200312 1 004'));
+        $sheet->setCellValue("M" . ($ttdRow2 + 6), 'NIP. ' . ($this->pengaturan->nip_pimpinan ?? '19780721 199711 1 001'));
         $sheet->mergeCells("M" . ($ttdRow2 + 6) . ":Q" . ($ttdRow2 + 6));
 
         $sheet->getStyle("M{$ttdRow2}:Q" . ($ttdRow2 + 6))->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
