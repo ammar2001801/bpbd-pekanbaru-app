@@ -68,7 +68,7 @@
             <div class="flex items-center gap-2 sm:gap-3 text-slate-400 shrink-0">
                 <a href="tel:112" class="flex items-center gap-1 sm:gap-1.5 text-orange-400 hover:text-orange-300 font-semibold text-[10px] sm:text-[11px]">
                     <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-orange-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                    <span>Call 112<span class="hidden sm:inline"> / 0811-7604-800</span></span>
+                    <span>Call 112<span class="hidden sm:inline"> / 0811-7651-464</span></span>
                 </a>
                 <span class="hidden md:inline text-slate-700">|</span>
                 <span class="hidden md:inline font-mono text-slate-400 text-[11px]">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd, D MMMM Y') }}</span>
@@ -388,7 +388,7 @@
                     </div>
                     <div class="flex items-center gap-2">
                         <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                        <span>Call Center: <strong class="text-white">112</strong> / 0811-7604-800</span>
+                        <span>Call Center: <strong class="text-white">112</strong> / 0811-7651-464</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
@@ -469,14 +469,14 @@
                         <span class="px-3 py-1.5 rounded-xl bg-red-600 text-white font-bold text-xs uppercase group-hover:bg-red-700">Hubungi</span>
                     </a>
 
-                    <a href="https://wa.me/628117604800?text=Halo%20PUSDALOPS%20BPBD%20Kota%20Pekanbaru,%20saya%20ingin%20melaporkan%20kejadian%20darurat:" target="_blank" class="flex items-center justify-between p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-colors group">
+                    <a href="https://wa.me/628117651464?text=Halo%20PUSDALOPS%20BPBD%20Kota%20Pekanbaru,%20saya%20ingin%20melaporkan%20kejadian%20darurat:" target="_blank" class="flex items-center justify-between p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-colors group">
                         <div class="flex items-center gap-3.5">
                             <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black shadow-md group-hover:scale-105 transition-transform">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
                             </div>
                             <div>
                                 <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">WhatsApp Pusdalops</div>
-                                <div class="text-base font-black text-slate-900 dark:text-white font-mono">0811-7604-800</div>
+                                <div class="text-base font-black text-slate-900 dark:text-white font-mono">0811-7651-464</div>
                                 <div class="text-[11px] text-slate-500 dark:text-slate-400">Kirim foto kejadian & live location</div>
                             </div>
                         </div>

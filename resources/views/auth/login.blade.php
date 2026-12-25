@@ -84,7 +84,7 @@
 
                 <!-- Bottom Emergency Info on Desktop -->
                 <div class="hidden lg:block relative z-10 mt-8 pt-4 border-t border-white/10 text-[11px] text-slate-400">
-                    <div>Call Center Darurat Bencana: <strong class="text-orange-400">112</strong> / <strong class="text-white">0811-7604-800</strong></div>
+                    <div>Call Center Darurat Bencana: <strong class="text-orange-400">112</strong> / <strong class="text-white">0811-7651-464</strong></div>
                     <div class="mt-0.5 text-slate-500">Jl. Mustafa Sari No. 1, Kec. Bukit Raya, Kota Pekanbaru</div>
                 </div>
             </div>
@@ -196,7 +196,7 @@
 
         <!-- Mobile Emergency Hotline Footer Note -->
         <div class="lg:hidden mt-5 text-center text-xs text-slate-500 dark:text-slate-400">
-            Call Center Darurat Bencana: <strong class="text-orange-600 dark:text-orange-400">112</strong> / <strong class="text-slate-800 dark:text-white">0811-7604-800</strong>
+            Call Center Darurat Bencana: <strong class="text-orange-600 dark:text-orange-400">112</strong> / <strong class="text-slate-800 dark:text-white">0811-7651-464</strong>
         </div>
 
     </div>

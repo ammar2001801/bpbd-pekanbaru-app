@@ -755,9 +755,9 @@
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                                 <span>PANGGIL 112 SEKARANG</span>
                             </a>
-                            <a href="https://wa.me/628117604800" target="_blank" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all duration-200">
+                            <a href="https://wa.me/628117651464" target="_blank" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all duration-200">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-                                <span>WhatsApp Pusdalops (0811-7604-800)</span>
+                                <span>WhatsApp Pusdalops (0811-7651-464)</span>
                             </a>
                         </div>
                     </div>
@@ -886,10 +886,10 @@
                     <span class="text-xs bg-white/20 px-2.5 py-1 rounded-lg">24 Jam</span>
                 </a>
 
-                <a href="https://wa.me/628117604800" target="_blank" class="w-full flex items-center justify-between p-4 rounded-2xl bg-emerald-600 text-white font-black text-sm uppercase tracking-wider hover:bg-emerald-700 transition-all">
+                <a href="https://wa.me/628117651464" target="_blank" class="w-full flex items-center justify-between p-4 rounded-2xl bg-emerald-600 text-white font-black text-sm uppercase tracking-wider hover:bg-emerald-700 transition-all">
                     <div class="flex items-center gap-3">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-                        <span>WhatsApp Pusdalops (0811-7604-800)</span>
+                        <span>WhatsApp Pusdalops (0811-7651-464)</span>
                     </div>
                     <span class="text-xs bg-white/20 px-2.5 py-1 rounded-lg">Pusat Data</span>
                 </a>

@@ -19,7 +19,7 @@ class PengaturanInstansiSeeder extends Seeder
                 'nip_pimpinan' => '19750510 199402 1 001',
                 'jabatan_pimpinan' => 'Kepala Pelaksana BPBD Kota Pekanbaru',
                 'alamat' => 'Jl. Mustafa Sari No. 1, Tangkerang Selatan, Kec. Bukit Raya, Kota Pekanbaru, Riau 28126',
-                'kontak' => '0811-7604-800 / Call Center 112',
+                'kontak' => '0811-7651-464 / Call Center 112',
                 'email' => 'bpbd@pekanbaru.go.id',
                 'website' => 'https://bpbd.pekanbaru.go.id',
                 'logo_path' => 'logo/logo-bpbd.png',

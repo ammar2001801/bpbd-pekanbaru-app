@@ -26,7 +26,7 @@
                 <span class="text-orange-500 font-bold">&bull;</span>
                 <span class="mx-6 flex items-center gap-2">
                     <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30 text-[10px]">CALL CENTER 112</span>
-                    Hotline bebas pulsa siaga 24/7 Pusdalops-PB Kota Pekanbaru &bull; WhatsApp Darurat: 0811-7604-800.
+                    Hotline bebas pulsa siaga 24/7 Pusdalops-PB Kota Pekanbaru &bull; WhatsApp Darurat: 0811-7651-464.
                 </span>
                 <!-- Duplikasi Teks untuk Infinite Loop -->
                 <span class="mx-6 flex items-center gap-2">

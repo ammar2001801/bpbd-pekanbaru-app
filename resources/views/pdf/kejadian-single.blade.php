@@ -201,7 +201,7 @@
                 <div class="kop-instansi">{{ strtoupper($pengaturan->nama_instansi ?? 'BADAN PENANGGULANGAN BENCANA DAERAH') }}</div>
                 <div class="kop-pusdalops">Pusat Pengendalian Operasi Penanggulangan Bencana (PUSDALOPS-PB)</div>
                 <div class="kop-alamat">{{ $pengaturan->alamat ?? 'Jl. Mustafa Sari No. 1, Kec. Bukit Raya, Kota Pekanbaru, Riau 28126' }}</div>
-                <div class="kop-alamat">Kontak: {{ $pengaturan->kontak ?? 'Call Center 112 / 0811-7604-800' }} &bull; Email: {{ $pengaturan->email ?? 'bpbd@pekanbaru.go.id' }}</div>
+                <div class="kop-alamat">Kontak: {{ $pengaturan->kontak ?? 'Call Center 112 / 0811-7651-464' }} &bull; Email: {{ $pengaturan->email ?? 'bpbd@pekanbaru.go.id' }}</div>
             </td>
         </tr>
     </table>
