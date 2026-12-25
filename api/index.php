@@ -22,10 +22,15 @@ foreach ($dirs as $dir) {
 // Setup SQLite database di /tmp agar bisa dibaca dan ditulis (writable)
 $sourceDb = __DIR__ . '/../database/database.sqlite';
 $targetDb = '/tmp/database.sqlite';
+$markerFile = '/tmp/database.sqlite.source_hash';
 
 if (file_exists($sourceDb)) {
-    if (!file_exists($targetDb) || filesize($targetDb) < 10000 || filesize($targetDb) < filesize($sourceDb)) {
+    $sourceHash = md5_file($sourceDb);
+    $currentHash = file_exists($markerFile) ? trim((string) file_get_contents($markerFile)) : '';
+
+    if (!file_exists($targetDb) || filesize($targetDb) < 10000 || $currentHash !== $sourceHash) {
         copy($sourceDb, $targetDb);
+        file_put_contents($markerFile, $sourceHash);
     }
 } elseif (!file_exists($targetDb)) {
     touch($targetDb);

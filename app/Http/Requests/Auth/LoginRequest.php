@@ -46,7 +46,16 @@ class LoginRequest extends FormRequest
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
-                'email' => trans('auth.failed'),
+                'email' => 'Alamat email dinas atau kata sandi tidak sesuai. Silakan periksa kembali.',
+            ]);
+        }
+
+        if (! Auth::user()->status_aktif) {
+            Auth::logout();
+            RateLimiter::hit($this->throttleKey());
+
+            throw ValidationException::withMessages([
+                'email' => 'Akun Anda saat ini berstatus nonaktif. Silakan hubungi Administrator IT BPBD Kota Pekanbaru.',
             ]);
         }
 
@@ -69,10 +78,7 @@ class LoginRequest extends FormRequest
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
         throw ValidationException::withMessages([
-            'email' => trans('auth.throttle', [
-                'seconds' => $seconds,
-                'minutes' => ceil($seconds / 60),
-            ]),
+            'email' => "Terlalu banyak percobaan masuk. Demi keamanan, silakan coba kembali dalam {$seconds} detik.",
         ]);
     }
 
