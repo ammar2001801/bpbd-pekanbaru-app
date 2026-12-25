@@ -40,7 +40,7 @@ class UserSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'pimpinan@bpbd.pekanbaru.go.id'],
             [
-                'name' => 'Zarman Candra, S.STP, M.Si',
+                'name' => 'Iwa Gemino, S.ST.Pi., M.AP',
                 'password' => Hash::make('PimpinanBPBD#2026'),
                 'role' => 'pimpinan',
                 'no_hp' => '081176008899',

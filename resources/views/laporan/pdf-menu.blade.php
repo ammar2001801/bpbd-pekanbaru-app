@@ -18,9 +18,9 @@
             </div>
             <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3 text-xs text-slate-200 min-w-[260px]">
                 <div class="font-bold text-orange-400 uppercase text-[10px] tracking-wider mb-1">Pejabat Penandatangan Aktif:</div>
-                <div class="font-semibold text-white text-sm">{{ $pengaturan->nama_pimpinan ?? 'Zarman Candra, S.STP, M.Si' }}</div>
+                <div class="font-semibold text-white text-sm">{{ $pengaturan->nama_pimpinan ?? 'Iwa Gemino, S.ST.Pi., M.AP' }}</div>
                 <div class="text-slate-300">{{ $pengaturan->jabatan_pimpinan ?? 'Kepala Pelaksana BPBD Kota Pekanbaru' }}</div>
-                <div class="text-[11px] text-slate-400 font-mono mt-0.5">NIP. {{ $pengaturan->nip_pimpinan ?? '19750510 199402 1 001' }}</div>
+                <div class="text-[11px] text-slate-400 font-mono mt-0.5">NIP. {{ $pengaturan->nip_pimpinan ?? '19770617 200312 1 004' }}</div>
             </div>
         </div>
     </div>
