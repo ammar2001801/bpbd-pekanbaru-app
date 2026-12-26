@@ -213,19 +213,30 @@
 
                 <!-- Peta Leaflet -->
                 <div class="mb-4">
-                    <div id="mapPicker" class="w-full h-72 rounded-2xl border border-slate-300 dark:border-slate-700 shadow-inner z-10"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Klik peta atau seret marker oranye untuk mengubah titik koordinat:</span>
+                        <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 border border-slate-200 dark:border-slate-700 text-[11px] self-start sm:self-auto">
+                            <button type="button" onclick="switchPickerBasemap('osm')" id="btnPickerOsm" class="px-2.5 py-1 rounded-lg font-bold bg-orange-500 text-white shadow-xs transition-all cursor-pointer">
+                                Peta Jalan (OSM)
+                            </button>
+                            <button type="button" onclick="switchPickerBasemap('satellite')" id="btnPickerSat" class="px-2.5 py-1 rounded-lg font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+                                Citra Satelit
+                            </button>
+                        </div>
+                    </div>
+                    <div id="mapPicker" class="w-full h-72 sm:h-80 rounded-2xl border border-slate-300 dark:border-slate-700 shadow-inner relative z-10 overflow-hidden"></div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">Latitude</label>
-                        <input type="text" name="latitude" id="inputLat" value="{{ old('latitude', $kejadian->latitude) }}" readonly
-                               class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 text-xs font-mono font-bold" />
+                        <input type="text" name="latitude" id="inputLat" value="{{ old('latitude', $kejadian->latitude) }}"
+                               class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 text-xs font-mono font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500" />
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">Longitude</label>
-                        <input type="text" name="longitude" id="inputLng" value="{{ old('longitude', $kejadian->longitude) }}" readonly
-                               class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 text-xs font-mono font-bold" />
+                        <input type="text" name="longitude" id="inputLng" value="{{ old('longitude', $kejadian->longitude) }}"
+                               class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 text-xs font-mono font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500" />
                     </div>
                 </div>
             </div>
@@ -473,46 +484,116 @@
         selectJenis.addEventListener('change', toggleDynamicFields);
         toggleDynamicFields();
 
-        // Leaflet Coordinate Picker
-        let currentLat = parseFloat(document.getElementById('inputLat').value) || 0.5071;
-        let currentLng = parseFloat(document.getElementById('inputLng').value) || 101.4478;
-
-        const map = L.map('mapPicker').setView([currentLat, currentLng], 14);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; OpenStreetMap contributors'
-        }).addTo(map);
-
-        let marker = L.marker([currentLat, currentLng], { draggable: true }).addTo(map);
+        // Leaflet Coordinate Picker (tunggu DOM & Vite ES Module siap)
+        let pickerMap = null;
+        let pickerMarker = null;
+        let pickerBasemaps = {};
+        let activePickerBasemap = null;
 
         function updateCoords(lat, lng) {
-            document.getElementById('inputLat').value = lat.toFixed(7);
-            document.getElementById('inputLng').value = lng.toFixed(7);
+            document.getElementById('inputLat').value = Number(lat).toFixed(7);
+            document.getElementById('inputLng').value = Number(lng).toFixed(7);
         }
 
-        marker.on('dragend', function() {
-            const pos = marker.getLatLng();
-            updateCoords(pos.lat, pos.lng);
-        });
+        function initMapPicker() {
+            if (typeof window.L === 'undefined') {
+                setTimeout(initMapPicker, 50);
+                return;
+            }
 
-        map.on('click', function(e) {
-            marker.setLatLng(e.latlng);
-            updateCoords(e.latlng.lat, e.latlng.lng);
-        });
+            const mapEl = document.getElementById('mapPicker');
+            if (!mapEl || pickerMap) return;
 
-        function getLocation() {
+            const currentLat = parseFloat(document.getElementById('inputLat').value) || 0.5071;
+            const currentLng = parseFloat(document.getElementById('inputLng').value) || 101.4478;
+
+            pickerMap = L.map('mapPicker').setView([currentLat, currentLng], 14);
+
+            pickerBasemaps.osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors',
+                maxZoom: 19
+            });
+            pickerBasemaps.satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                attribution: '&copy; Esri &bull; Earthstar Geographics',
+                maxZoom: 19
+            });
+
+            activePickerBasemap = pickerBasemaps.osm;
+            activePickerBasemap.addTo(pickerMap);
+
+            const pinIcon = L.divIcon({
+                className: 'custom-picker-pin',
+                html: `<div style="position:relative;width:34px;height:42px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.45));cursor:grab;">
+                    <svg width="34" height="42" viewBox="0 0 34 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17 1C8.163 1 1 8.163 1 17C1 28.5 17 41 17 41C17 41 33 28.5 33 17C33 8.163 25.837 1 17 1Z" fill="#EA580C" stroke="#FFFFFF" stroke-width="2.5"/>
+                        <circle cx="17" cy="16.5" r="6" fill="#FFFFFF"/>
+                    </svg>
+                </div>`,
+                iconSize: [34, 42],
+                iconAnchor: [17, 41]
+            });
+
+            pickerMarker = L.marker([currentLat, currentLng], {
+                draggable: true,
+                icon: pinIcon
+            }).addTo(pickerMap);
+
+            pickerMarker.on('dragend', function() {
+                const pos = pickerMarker.getLatLng();
+                updateCoords(pos.lat, pos.lng);
+            });
+
+            pickerMap.on('click', function(e) {
+                pickerMarker.setLatLng(e.latlng);
+                updateCoords(e.latlng.lat, e.latlng.lng);
+            });
+
+            function syncManualCoords() {
+                const lat = parseFloat(document.getElementById('inputLat').value);
+                const lng = parseFloat(document.getElementById('inputLng').value);
+                if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+                    pickerMarker.setLatLng([lat, lng]);
+                    pickerMap.panTo([lat, lng]);
+                }
+            }
+            document.getElementById('inputLat').addEventListener('change', syncManualCoords);
+            document.getElementById('inputLng').addEventListener('change', syncManualCoords);
+
+            setTimeout(() => pickerMap.invalidateSize(), 250);
+        }
+
+        window.switchPickerBasemap = function(type) {
+            if (!pickerMap || !pickerBasemaps[type]) return;
+            if (activePickerBasemap) pickerMap.removeLayer(activePickerBasemap);
+            activePickerBasemap = pickerBasemaps[type];
+            activePickerBasemap.addTo(pickerMap);
+
+            const btnOsm = document.getElementById('btnPickerOsm');
+            const btnSat = document.getElementById('btnPickerSat');
+            const activeClass = 'px-2.5 py-1 rounded-lg font-bold bg-orange-500 text-white shadow-xs transition-all cursor-pointer';
+            const idleClass = 'px-2.5 py-1 rounded-lg font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer';
+            if (btnOsm) btnOsm.className = type === 'osm' ? activeClass : idleClass;
+            if (btnSat) btnSat.className = type === 'satellite' ? activeClass : idleClass;
+        };
+
+        document.addEventListener('DOMContentLoaded', initMapPicker);
+
+        window.getLocation = function() {
             if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(
                     (position) => {
                         const lat = position.coords.latitude;
                         const lng = position.coords.longitude;
-                        marker.setLatLng([lat, lng]);
-                        map.setView([lat, lng], 16);
+                        if (pickerMarker && pickerMap) {
+                            pickerMarker.setLatLng([lat, lng]);
+                            pickerMap.setView([lat, lng], 16);
+                        }
                         updateCoords(lat, lng);
                     },
                     (error) => alert("Gagal membaca GPS: " + error.message)
                 );
             }
-        }
+        };
     </script>
     @endpush
 </x-app-layout>
